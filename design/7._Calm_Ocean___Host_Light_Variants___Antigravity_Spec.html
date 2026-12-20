@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calm Ocean &amp; Host Light Variants + Antigravity Spec — Fib Station</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89c284f0721ff5aa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col bg-canvas p-gutter-lg gap-gutter-lg max-w-[1440px] mx-auto">
+    <header class="border-b border-outline pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Theme Variants &amp; Antigravity Handoff</h1>
+        <p class="font-body text-body-md text-muted">Calm Ocean (translucent + opaque fallback, reduced motion) and Host Light theme parity, plus keyboard focus order.</p>
+      </div>
+      <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-md rounded bg-surface border border-outline-strong text-on-surface font-label text-label-lg inline-flex items-center">
+        Return to Main Results
+      </a>
+    </header>
+
+    <!-- Side-by-Side Theme Variants -->
+    <section aria-label="Calm Ocean and Host Light theme variants" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <!-- Calm Ocean Variant -->
+      <article class="bg-calm-fallback border border-calm-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Calm Ocean Variant</h2>
+            <p class="font-body text-body-sm text-muted">Translucent ocean surface with opaque fallback (#081317) &amp; reduced motion.</p>
+          </div>
+          <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-calm-surface border border-calm-outline text-primary">Reduced Motion</span>
+        </div>
+        <div class="bg-calm-surface border border-calm-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex justify-between items-baseline">
+            <span class="font-label text-label-sm uppercase text-muted">Fri Dec 18 · Desk 1</span>
+            <span class="font-mono text-mono-lg text-positive tabular-nums">+2.84%</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface">Preserves Marcellus, Instrument Sans, and JetBrains Mono with zero layout transitions.</p>
+        </div>
+      </article>
+
+      <!-- Host Light Variant -->
+      <article class="bg-light-canvas border border-light-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md text-light-on-canvas">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Host Light Variant</h2>
+            <p class="font-body text-body-sm text-light-muted">Warm paper surfaces (#FAF9F5 / #F6F5F0) with deep mineral ink (#121814).</p>
+          </div>
+          <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-light-well border border-light-outline text-light-on-surface">WCAG AA</span>
+        </div>
+        <div class="bg-light-surface border border-light-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex justify-between items-baseline">
+            <span class="font-label text-label-sm uppercase text-light-muted">Fri Dec 18 · Desk 1</span>
+            <span class="font-mono text-mono-lg text-light-primary tabular-nums">+2.84%</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface">Shares identical layout grid, 44 px touch targets, and tabular numerals.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Keyboard Focus Order & Antigravity Handoff Notes -->
+    <section aria-label="Accessibility and Antigravity handoff notes" class="bg-surface border border-outline rounded-lg p-gutter-md grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      <div>
+        <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Keyboard Focus Order</h3>
+        <ol class="list-decimal list-inside font-body text-body-sm text-muted space-y-1">
+          <li>Back to Grid</li>
+          <li>Destination Tabs (Setup / Replay / Compare / History)</li>
+          <li>Run Simulation / Schedule</li>
+          <li>Setup Rail Controls</li>
+          <li>Transport &amp; Virtual Clock Scrubber</li>
+          <li>Chart / Table Toggle &amp; Markers</li>
+          <li>Inspector Drawer &amp; Export</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Responsive Rules</h3>
+        <ul class="font-body text-body-sm text-muted space-y-1">
+          <li>≥1180px: 288px Rail + Chart + 300px Inspector</li>
+          <li>769–1179px: Inspector collapses to drawer</li>
+          <li>≤768px (390px / 375px): 1-col, setup sheet, chart above details, 0 horizontal scroll</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Antigravity Exports</h3>
+        <p class="font-body text-body-sm text-muted">
+          All tokens live in DESIGN.md &amp; tailwind.config.js. Export any screen via Stitch toolbar (View Code / Export ZIP / Figma). Synthetic fixtures only.
+        </p>
+      </div>
+    </section>
+  </div>
+
+
+</body></html>

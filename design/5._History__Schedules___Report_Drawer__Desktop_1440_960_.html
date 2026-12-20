@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History, Schedules &amp; Report Drawer — Fib Station Research Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89c284f0721ff5aa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col bg-canvas">
+    <!-- Header -->
+    <header class="bg-surface-alt border-b border-outline px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-sm rounded bg-well border border-outline text-on-surface font-label text-label-lg inline-flex items-center gap-gutter-xs hover:border-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Grid</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-on-surface">Backtest Laboratory · History &amp; Schedules</h1>
+          <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline-strong text-primary tabular-nums">PAPER · SIMULATION</span>
+        </div>
+      </div>
+
+      <nav aria-label="Laboratory destinations" class="flex items-center gap-gutter-xs">
+        <a href="../lab-setup-execution-desktop/LabSetupExecutionDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Setup</a>
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Replay</a>
+        <a href="../lab-trade-knowledge-studies/LabTradeKnowledgeStudies.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Compare</a>
+        <button type="button" aria-selected="true" class="min-h-[44px] px-gutter-md rounded bg-well border border-primary text-primary-active font-label text-label-lg">History</button>
+      </nav>
+    </header>
+
+    <!-- Main Content: Left History & Schedules | Right Report Drawer -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+      <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+        <!-- History Search & Filter -->
+        <section aria-label="Saved simulation runs" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">Saved Runs (Synthetic Fixtures)</h2>
+            <div class="flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto">
+              <input type="search" aria-label="Search saved runs" placeholder="Filter by date, desk, or mode..." class="min-h-[44px] px-gutter-sm rounded bg-well border border-outline text-on-surface font-body text-body-sm w-full sm:w-64">
+              <button type="button" class="min-h-[44px] px-gutter-md rounded bg-surface-alt border border-outline text-on-surface font-label text-label-sm">Compare Selected</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-well border border-outline rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-alt border-b border-outline font-label text-label-sm uppercase text-muted">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">Session (ET)</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">Mode &amp; Desks</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">Net P&amp;L</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline font-body text-body-sm">
+                <tr class="bg-surface">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">Fri Dec 18, 2026</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface">Agent Sim · D1, D2, D3</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-positive text-right tabular-nums">+$3,320.00</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-warning">Completed w/ Gaps</td>
+                  <td class="px-gutter-md py-gutter-sm text-right space-x-2">
+                    <a href="../lab-main-desktop/LabMainDesktop.html" class="text-primary hover:text-primary-active font-label text-label-sm">Reopen</a>
+                    <button type="button" class="text-muted hover:text-on-surface font-label text-label-sm">Duplicate</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">Thu Dec 17, 2026</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface">Walk-Forward · D1, D2</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-positive text-right tabular-nums">+$1,940.00</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-positive">Completed</td>
+                  <td class="px-gutter-md py-gutter-sm text-right space-x-2">
+                    <a href="../lab-main-desktop/LabMainDesktop.html" class="text-primary hover:text-primary-active font-label text-label-sm">Reopen</a>
+                    <button type="button" class="text-muted hover:text-on-surface font-label text-label-sm">Run Now</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Schedules Under History (No schedule active by default) -->
+        <section id="schedules" aria-label="Experiment schedules" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Schedules</h2>
+              <p class="font-body text-body-sm text-muted">No schedule is active by default. Configure once or recurring (including Sundays).</p>
+            </div>
+            <button type="button" class="min-h-[44px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-active">
+              + New Schedule
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="bg-well border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-on-surface">Sunday Paired Review</span>
+                <span class="font-label text-label-sm px-gutter-sm py-1 rounded-full bg-surface border border-outline text-muted">Paused (Default Off)</span>
+              </div>
+              <dl class="grid grid-cols-2 gap-y-gutter-xs text-body-sm pt-gutter-xs">
+                <dt class="text-muted">Cadence</dt>
+                <dd class="font-mono text-mono-sm text-on-surface text-right">Weekly · Sun 18:00 ET</dd>
+                <dt class="text-muted">Session Target</dt>
+                <dd class="font-mono text-mono-sm text-on-surface text-right">Previous Completed</dd>
+                <dt class="text-muted">Budget / Policy</dt>
+                <dd class="font-mono text-mono-sm text-on-surface text-right tabular-nums">$1.50 · Skip if missed</dd>
+              </dl>
+              <div class="flex gap-gutter-sm pt-gutter-sm">
+                <button type="button" class="min-h-[44px] flex-1 rounded bg-surface border border-outline-strong text-on-surface font-label text-label-sm">Enable</button>
+                <button type="button" class="min-h-[44px] flex-1 rounded bg-surface border border-outline text-muted font-label text-label-sm">Disable</button>
+              </div>
+            </article>
+
+            <!-- Sleeping-Host State -->
+            <article class="bg-well border border-warning rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-on-surface">Host Status: Sleeping</span>
+                <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">bedtime</span>
+              </div>
+              <p class="font-body text-body-sm text-muted">
+                Scheduled runs queue on wake if policy is set to &#34;Run on wake&#34;, or skip cleanly if &#34;Skip missed window&#34;.
+              </p>
+              <span class="font-mono text-mono-sm text-muted tabular-nums">Next occurrence: Sun Dec 27 · 18:00 America/New_York</span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right 380px Report Drawer (Frame 8) -->
+      <aside id="report-drawer" aria-label="Report export and agent delivery drawer" class="w-full lg:w-[380px] shrink-0 bg-surface border-t lg:border-t-0 lg:border-l border-outline p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Report Drawer</h2>
+            <p class="font-mono text-mono-sm text-muted tabular-nums">Fri Dec 18 · Synthetic</p>
+          </div>
+          <span class="font-label text-label-sm text-positive">Saved</span>
+        </div>
+
+        <!-- Export Formats -->
+        <section class="flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-sm uppercase text-muted">Export Artifacts</h3>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm hover:border-primary">CSV</button>
+            <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm hover:border-primary">JSONL</button>
+            <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm hover:border-primary">JSON</button>
+            <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm hover:border-primary col-span-3">Standalone HTML</button>
+            <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm hover:border-primary col-span-2">Print to PDF (Browser)</button>
+            <button type="button" disabled aria-disabled="true" title="Server-side PDF rendering is unavailable in this scope" class="min-h-[44px] rounded bg-surface-alt border border-outline text-muted font-mono text-mono-sm opacity-60 cursor-not-allowed">Server PDF (N/A)</button>
+          </div>
+        </section>
+
+        <!-- Permission-Scoped Sharing -->
+        <section class="bg-well border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-sm uppercase text-muted">Scoped Share Link</h3>
+            <span class="font-mono text-mono-sm text-muted tabular-nums">Exp: 24h</span>
+          </div>
+          <p class="font-body text-body-sm text-muted">Read-only · Credentials &amp; account IDs redacted.</p>
+          <div class="flex gap-gutter-xs">
+            <button type="button" class="min-h-[44px] flex-1 rounded bg-surface border border-outline-strong text-on-surface font-label text-label-sm">Copy Link</button>
+            <button type="button" class="min-h-[44px] px-gutter-md rounded bg-surface border border-negative text-negative font-label text-label-sm">Revoke</button>
+          </div>
+        </section>
+
+        <!-- Send to Agent (Hermes / FIBO) with Full Delivery & Review Pipeline -->
+        <section class="bg-well border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h3 class="font-label text-label-sm uppercase text-primary">Send to Agent · Hermes / FIBO</h3>
+            <span class="font-mono text-mono-sm text-muted">Report-only</span>
+          </div>
+          <p class="font-body text-body-sm text-muted">Authorized: Hermes, FIBO (not a brokerage account). Readable: Desk 1, 2, 3.</p>
+          <!-- Artifact Lifecycle: Saved -> Delivered -> Reviewed -> Validated -->
+          <div class="grid grid-cols-4 gap-gutter-xs text-center pt-gutter-xs" aria-label="Artifact lifecycle">
+            <span class="py-1 rounded bg-surface border border-positive text-positive font-label text-label-sm">Saved</span>
+            <span class="py-1 rounded bg-surface border border-positive text-positive font-label text-label-sm">Delivered</span>
+            <span class="py-1 rounded bg-surface border border-primary text-primary-active font-label text-label-sm">Reviewed</span>
+            <span class="py-1 rounded bg-surface border border-outline text-muted font-label text-label-sm">Validated</span>
+          </div>
+          <!-- Delivery Status Pipeline: Requested · Queued · Sent · Acknowledged · Failed · Expired -->
+          <div class="pt-1 border-t border-outline flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-muted">Delivery Status Pipeline</span>
+            <div class="grid grid-cols-3 gap-1 text-center font-mono text-mono-sm">
+              <span class="py-1 rounded bg-surface border border-positive text-positive">Requested</span>
+              <span class="py-1 rounded bg-surface border border-positive text-positive">Queued</span>
+              <span class="py-1 rounded bg-surface border border-positive text-positive">Sent</span>
+              <span class="py-1 rounded bg-surface border border-primary text-primary-active">Acknowledged</span>
+              <span class="py-1 rounded bg-surface border border-outline text-muted">Failed</span>
+              <span class="py-1 rounded bg-surface border border-outline text-muted">Expired</span>
+            </div>
+          </div>
+          <div class="font-mono text-mono-sm text-muted tabular-nums pt-gutter-xs">Receipt: RCPT-20261220-0751</div>
+          <button type="button" class="min-h-[44px] w-full rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-active">
+            Send Preview to Hermes / FIBO
+          </button>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Replay — Fib Station Research Lab (390×844)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89c284f0721ff5aa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <!-- Single-column mobile layout (<=768px, safe at 375px & 390px with zero horizontal document scroll) -->
+  <div class="min-h-screen flex flex-col justify-between max-w-[390px] mx-auto bg-canvas border-x border-outline">
+    <!-- Top Bar: Back to Grid + Primary Action Visible Immediately Above Fold -->
+    <header class="bg-surface-alt border-b border-outline px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="../grid-entry-disabled-mobile/GridEntryDisabledMobile.html" class="min-h-[44px] px-gutter-sm rounded bg-well border border-outline text-on-surface font-label text-label-sm inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Grid</span>
+        </a>
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline text-primary tabular-nums">PAPER · SIMULATION</span>
+      </div>
+
+      <!-- Most Important Action Visible Without Scrolling Past Symbols -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Fri Dec 18 · Replay</h1>
+          <p class="font-mono text-mono-sm text-muted tabular-nums">98.1% data · Synthetic</p>
+        </div>
+        <button type="button" class="min-h-[44px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center gap-gutter-xs hover:bg-primary-active">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span>Run</span>
+        </button>
+      </div>
+
+      <!-- Full-Width Destination Selector -->
+      <div class="grid grid-cols-4 gap-gutter-xs" role="tablist" aria-label="Mobile destinations">
+        <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-muted font-label text-label-sm">Setup</button>
+        <button type="button" aria-selected="true" class="min-h-[44px] rounded bg-well border border-primary text-primary-active font-label text-label-sm">Replay</button>
+        <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-muted font-label text-label-sm">Compare</button>
+        <button type="button" class="min-h-[44px] rounded bg-well border border-outline text-muted font-label text-label-sm">History</button>
+      </div>
+    </header>
+
+    <!-- Main Single-Column Content: Chart Above Event Details -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <!-- Explicit Labeled Window Select (375px-safe) -->
+      <div class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-1">
+        <label for="mobile-window-select" class="font-label text-label-sm uppercase text-muted">Session Window (ET)</label>
+        <select id="mobile-window-select" class="w-full min-h-[44px] rounded bg-well border border-outline text-on-surface font-body text-body-sm px-gutter-sm focus:border-primary focus:ring-primary-active">
+          <option selected>Previous completed session (RTH · Fri Dec 18)</option>
+          <option>Exact range (calendar days)</option>
+        </select>
+      </div>
+
+      <!-- Virtual Clock & Transport -->
+      <section aria-label="Virtual clock and playback" class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase text-primary">Virtual Clock</span>
+          <span class="font-mono text-mono-lg text-on-surface tabular-nums">10:42:15 ET</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" aria-label="Play or pause" class="min-h-[44px] rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+          </button>
+          <button type="button" aria-label="Step event" class="min-h-[44px] rounded bg-surface-alt border border-outline text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skip_next</span>
+          </button>
+          <button type="button" class="min-h-[44px] rounded bg-surface-alt border border-outline text-on-surface font-label text-label-sm">Decision</button>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Replay speed">
+          <button type="button" aria-pressed="true" class="min-h-[44px] rounded bg-well border border-primary text-primary-active font-mono text-mono-sm tabular-nums">1×</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] rounded bg-well border border-outline text-muted font-mono text-mono-sm tabular-nums">4×</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] rounded bg-well border border-outline text-muted font-mono text-mono-sm tabular-nums">10×</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] rounded bg-well border border-outline text-muted font-mono text-mono-sm tabular-nums">60×</button>
+        </div>
+        <input type="range" aria-label="Scrub replay time" min="0" max="390" value="72" class="w-full accent-primary bg-well h-2 rounded">
+      </section>
+
+      <!-- Chart Above Event Details -->
+      <section aria-label="Normalized 3-desk equity curve" class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">3-Desk Equity (%)</h2>
+          <button id="mobile-table-toggle" type="button" class="min-h-[36px] px-gutter-sm rounded bg-well border border-outline text-primary font-label text-label-sm">Table view</button>
+        </div>
+        <div id="mobile-chart-box" class="bg-well border border-outline rounded p-gutter-sm">
+          <svg viewBox="0 0 320 140" class="w-full h-[140px]" role="img" aria-label="Mobile 3-desk equity curves">
+            <line x1="20" y1="70" x2="310" y2="70" stroke="#2E3E35" stroke-width="1"></line>
+            <polyline fill="none" stroke="#7FA8FF" stroke-width="2" points="20,70 80,58 150,42 230,28 310,20"></polyline>
+            <polyline fill="none" stroke="#C9A96A" stroke-width="1.8" stroke-dasharray="5,3" points="20,70 100,64 190,56 260,50 310,46"></polyline>
+            <polyline fill="none" stroke="#8CD4C4" stroke-width="1.8" stroke-dasharray="2,3" points="20,70 90,78 170,84 250,88 310,82"></polyline>
+            <line x1="90" y1="10" x2="90" y2="128" stroke="#E8C97D" stroke-width="1.5" stroke-dasharray="2,2"></line>
+            <circle cx="90" cy="78" r="5" fill="#070B09" stroke="#E5A93B" stroke-width="2"></circle>
+          </svg>
+        </div>
+        <div id="mobile-table-box" hidden class="bg-well border border-outline rounded p-gutter-sm font-mono text-mono-sm tabular-nums flex flex-col gap-gutter-xs">
+          <div class="flex justify-between"><span>Desk 1 (alpaca-1)</span><span class="text-positive">+2.84%</span></div>
+          <div class="flex justify-between"><span>Desk 2 (alpaca-2)</span><span class="text-positive">+1.12%</span></div>
+          <div class="flex justify-between"><span>Desk 3 (alpaca-3)</span><span class="text-negative">-0.64%</span></div>
+        </div>
+      </section>
+
+      <!-- Event Details Below Chart -->
+      <section aria-label="Selected marker details" class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase text-warning">Skipped Entry · NVDA</span>
+          <span class="font-mono text-mono-sm text-muted tabular-nums">Desk 3 · alpaca-3 · PKT-1042</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface">Observed then: Max concurrent heat (3/3) blocked Fib 0.618 entry (Lesson LSN-041).</p>
+        <p class="font-mono text-mono-sm text-positive tabular-nums">Later outcome: +1.42% in 30m (+$410 hypothetical)</p>
+      </section>
+
+      <!-- Safe-Area-Aware Action Row Above Existing Menu -->
+      <div class="pb-gutter-sm">
+        <a href="../lab-trade-knowledge-studies/LabTradeKnowledgeStudies.html" class="w-full min-h-[44px] px-gutter-md rounded bg-surface-alt border border-outline-strong text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs">
+          <span>Inspect Trade Knowledge &amp; Export</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Existing Bottom Menu Bar -->
+    <nav aria-label="Grid terminal navigation" class="bg-surface-alt border-t border-outline px-gutter-md py-gutter-xs flex items-center justify-around">
+      <a href="../grid-entry-disabled-mobile/GridEntryDisabledMobile.html" class="min-h-[44px] px-gutter-sm flex flex-col items-center justify-center text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm">Grid</span>
+      </a>
+      <span class="min-h-[44px] px-gutter-sm flex flex-col items-center justify-center text-primary-active">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+        <span class="font-label text-label-sm">Research</span>
+      </span>
+      <button type="button" class="min-h-[44px] px-gutter-sm flex flex-col items-center justify-center text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span class="font-label text-label-sm">Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('mobile-table-toggle');
+      var chartBox = document.getElementById('mobile-chart-box');
+      var tableBox = document.getElementById('mobile-table-box');
+      if (btn && chartBox && tableBox) {
+        btn.addEventListener('click', function() {
+          var showTable = tableBox.hidden;
+          tableBox.hidden = !showTable;
+          chartBox.hidden = showTable;
+          btn.textContent = showTable ? 'Chart view' : 'Table view';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

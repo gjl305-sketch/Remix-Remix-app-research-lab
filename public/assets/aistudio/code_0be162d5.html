@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Options Research — Fib Station Research Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-surface-alt border-b border-outline px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-sm rounded bg-well border border-outline text-on-surface font-label text-label-lg inline-flex items-center gap-gutter-xs hover:border-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Grid</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface">Options Research</h1>
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline-strong text-primary tabular-nums">SYNTHETIC INPUTS</span>
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline text-muted tabular-nums">VISUAL PROPOSAL · NO BROKER</span>
+      </div>
+      <nav aria-label="Laboratory destinations" class="flex flex-wrap items-center gap-gutter-xs">
+        <a href="../lab-setup-execution-desktop/LabSetupExecutionDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Setup</a>
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Replay</a>
+        <a href="../lab-trade-knowledge-studies/LabTradeKnowledgeStudies.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Compare</a>
+        <a href="../lab-history-schedules-desktop/LabHistorySchedulesDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">History</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <!-- Strike, Expiry & Volatility Controls -->
+      <section class="bg-surface border border-outline rounded-lg p-gutter-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+        <div>
+          <label for="opt-under" class="block font-label text-label-sm uppercase text-muted mb-1">Underlying (Synthetic)</label>
+          <select id="opt-under" class="w-full min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm px-gutter-sm">
+            <option>SPY · $592.40</option>
+            <option>NVDA · $136.40</option>
+          </select>
+        </div>
+        <div>
+          <label for="opt-strike" class="block font-label text-label-sm uppercase text-muted mb-1">Call Spread Strikes</label>
+          <select id="opt-strike" class="w-full min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm px-gutter-sm">
+            <option>590 / 600 Bull Call</option>
+            <option>585 / 595 Bull Call</option>
+          </select>
+        </div>
+        <div>
+          <label for="opt-dte" class="block font-label text-label-sm uppercase text-muted mb-1">Expiry (DTE)</label>
+          <select id="opt-dte" class="w-full min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm px-gutter-sm">
+            <option>14 DTE (Jan 02)</option>
+            <option>30 DTE (Jan 18)</option>
+          </select>
+        </div>
+        <div>
+          <label for="opt-iv" class="block font-label text-label-sm uppercase text-muted mb-1">IV Assumption</label>
+          <input id="opt-iv" type="text" value="18.5% (Synthetic)" class="w-full min-h-[44px] rounded bg-well border border-outline text-on-surface font-mono text-mono-sm px-gutter-sm tabular-nums">
+        </div>
+      </section>
+
+      <!-- Payoff Diagram + Greeks -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <article class="lg:col-span-8 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Expiration &amp; T+7 Payoff Diagram</h2>
+            <span class="font-mono text-mono-sm text-positive tabular-nums">Max Gain +$620 · Max Loss -$380</span>
+          </div>
+          <div class="bg-well border border-outline rounded-md p-gutter-md">
+            <svg viewBox="0 0 800 220" class="w-full h-[210px]" role="img" aria-label="Bull call spread payoff diagram">
+              <line x1="40" y1="120" x2="780" y2="120" stroke="#2E3E35" stroke-width="1.5"></line>
+              <!-- Expiration Payoff -->
+              <polyline fill="none" stroke="#1FC77E" stroke-width="2.5" points="40,175 340,175 540,55 780,55"></polyline>
+              <!-- T+7 Curve -->
+              <polyline fill="none" stroke="#E8C97D" stroke-width="2" stroke-dasharray="5,4" points="40,162 240,152 440,115 620,76 780,62"></polyline>
+              <circle cx="428" cy="120" r="5" fill="#E8C97D"></circle>
+              <text x="438" y="138" fill="#E8C97D" font-family="JetBrains Mono" font-size="11">Breakeven $593.80</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Greeks & Scenario Table -->
+        <aside class="lg:col-span-4 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Position Greeks (Synthetic)</h2>
+            <dl class="bg-well border border-outline rounded p-gutter-sm grid grid-cols-2 gap-y-1 font-mono text-mono-sm tabular-nums">
+              <dt class="text-muted">Delta (Δ)</dt><dd class="text-right text-positive">+0.28</dd>
+              <dt class="text-muted">Gamma (Γ)</dt><dd class="text-right text-on-surface">+0.014</dd>
+              <dt class="text-muted">Theta (Θ)</dt><dd class="text-right text-negative">-$4.20/d</dd>
+              <dt class="text-muted">Vega (ν)</dt><dd class="text-right text-on-surface">+$8.10</dd>
+            </dl>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">IV / Spot Scenario Table</h2>
+            <div class="overflow-x-auto bg-well border border-outline rounded">
+              <table class="w-full text-left border-collapse font-mono text-mono-sm tabular-nums">
+                <thead class="bg-surface-alt border-b border-outline text-muted">
+                  <tr><th class="p-gutter-xs">Spot Δ</th><th class="p-gutter-xs text-right">IV -3%</th><th class="p-gutter-xs text-right">IV +3%</th></tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr><td class="p-gutter-xs">-2%</td><td class="p-gutter-xs text-right text-negative">-$260</td><td class="p-gutter-xs text-right text-negative">-$210</td></tr>
+                  <tr><td class="p-gutter-xs">0%</td><td class="p-gutter-xs text-right text-muted">-$24</td><td class="p-gutter-xs text-right text-positive">+$24</td></tr>
+                  <tr><td class="p-gutter-xs">+2%</td><td class="p-gutter-xs text-right text-positive">+$340</td><td class="p-gutter-xs text-right text-positive">+$390</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

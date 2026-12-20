@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parameter Optimization — Fib Station Research Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-surface-alt border-b border-outline px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-sm rounded bg-well border border-outline text-on-surface font-label text-label-lg inline-flex items-center gap-gutter-xs hover:border-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Grid</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface">Parameter Optimization</h1>
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline-strong text-primary tabular-nums">PAPER · SIMULATION</span>
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline text-muted tabular-nums">VISUAL PROPOSAL · SYNTHETIC</span>
+      </div>
+      <nav aria-label="Laboratory destinations" class="flex flex-wrap items-center gap-gutter-xs">
+        <a href="../lab-setup-execution-desktop/LabSetupExecutionDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Setup</a>
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Replay</a>
+        <a href="../lab-trade-knowledge-studies/LabTradeKnowledgeStudies.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Compare</a>
+        <a href="../lab-history-schedules-desktop/LabHistorySchedulesDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">History</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <!-- Robustness Warning Banner -->
+      <div role="alert" class="bg-well border border-warning rounded-md p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0" aria-hidden="true">warning</span>
+          <span class="font-body text-body-sm text-on-surface">Robustness Warning: Cells with N &lt; 25 samples are flagged for overfitting risk. No parameter auto-activation.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-muted">influences_execution: false</span>
+      </div>
+
+      <!-- Heatmap & Controls Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Left 8 Cols: Interactive 2-Axis Heatmap -->
+        <article class="lg:col-span-8 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Trail Stop (%) × Fib Retracement Heatmap</h2>
+              <p class="font-body text-body-sm text-muted">Click any cell to inspect sample count, drawdown, and OOS stability.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <label for="opt-metric" class="font-label text-label-sm uppercase text-muted">Metric</label>
+              <select id="opt-metric" class="min-h-[44px] rounded bg-well border border-outline text-on-surface font-body text-body-sm px-gutter-sm">
+                <option>Sharpe Ratio</option>
+                <option>MAR Ratio</option>
+                <option>Net Profit ($)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-well border border-outline rounded-md p-gutter-md">
+            <table class="w-full border-collapse font-mono text-mono-sm tabular-nums text-center">
+              <thead>
+                <tr class="text-muted">
+                  <th class="p-gutter-xs text-left">Trail \ Fib</th>
+                  <th class="p-gutter-xs">0.236</th>
+                  <th class="p-gutter-xs">0.382</th>
+                  <th class="p-gutter-xs">0.500</th>
+                  <th class="p-gutter-xs">0.618</th>
+                  <th class="p-gutter-xs">0.786</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="p-gutter-xs text-left text-muted">5%</th>
+                  <td class="p-1"><button type="button" data-cell="5% × 0.236 | Sharpe 0.62 | N=18 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-negative">0.62</button></td>
+                  <td class="p-1"><button type="button" data-cell="5% × 0.382 | Sharpe 1.04 | N=32" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-muted">1.04</button></td>
+                  <td class="p-1"><button type="button" data-cell="5% × 0.500 | Sharpe 1.18 | N=39" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-on-surface">1.18</button></td>
+                  <td class="p-1"><button type="button" data-cell="5% × 0.618 | Sharpe 1.32 | N=41" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-positive text-positive">1.32</button></td>
+                  <td class="p-1"><button type="button" data-cell="5% × 0.786 | Sharpe 0.45 | N=14 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-negative text-negative">0.45</button></td>
+                </tr>
+                <tr>
+                  <th class="p-gutter-xs text-left text-muted">8% (Orig)</th>
+                  <td class="p-1"><button type="button" data-cell="8% × 0.236 | Sharpe 0.88 | N=22 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-muted">0.88</button></td>
+                  <td class="p-1"><button type="button" data-cell="8% × 0.382 | Sharpe 1.42 | N=42" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-positive text-positive">1.42</button></td>
+                  <td class="p-1"><button type="button" data-cell="8% × 0.500 | Sharpe 1.54 | N=42" class="opt-cell w-full min-h-[44px] rounded bg-surface border border-positive text-positive">1.54</button></td>
+                  <td class="p-1"><button type="button" data-cell="8% × 0.618 | Sharpe 1.61 | N=42" class="opt-cell w-full min-h-[44px] rounded bg-surface border border-positive text-positive">1.61</button></td>
+                  <td class="p-1"><button type="button" data-cell="8% × 0.786 | Sharpe 0.79 | N=19 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-warning">0.79</button></td>
+                </tr>
+                <tr>
+                  <th class="p-gutter-xs text-left text-primary-active">10%</th>
+                  <td class="p-1"><button type="button" data-cell="10% × 0.236 | Sharpe 0.91 | N=21 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-muted">0.91</button></td>
+                  <td class="p-1"><button type="button" data-cell="10% × 0.382 | Sharpe 1.48 | N=40" class="opt-cell w-full min-h-[44px] rounded bg-surface border border-positive text-positive">1.48</button></td>
+                  <td class="p-1"><button type="button" data-cell="10% × 0.500 | Sharpe 1.72 | N=42" class="opt-cell w-full min-h-[44px] rounded bg-surface border border-positive text-positive">1.72</button></td>
+                  <td class="p-1"><button type="button" data-cell="10% × 0.618 | Sharpe 1.84 | N=42 (Plateau Peak)" class="opt-cell w-full min-h-[44px] rounded bg-surface border-2 border-primary-active text-primary-active">1.84</button></td>
+                  <td class="p-1"><button type="button" data-cell="10% × 0.786 | Sharpe 0.94 | N=16 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-warning">0.94</button></td>
+                </tr>
+                <tr>
+                  <th class="p-gutter-xs text-left text-muted">15%</th>
+                  <td class="p-1"><button type="button" data-cell="15% × 0.236 | Sharpe 0.54 | N=15 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-negative text-negative">0.54</button></td>
+                  <td class="p-1"><button type="button" data-cell="15% × 0.382 | Sharpe 1.10 | N=36" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-on-surface">1.10</button></td>
+                  <td class="p-1"><button type="button" data-cell="15% × 0.500 | Sharpe 1.24 | N=38" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-outline text-on-surface">1.24</button></td>
+                  <td class="p-1"><button type="button" data-cell="15% × 0.618 | Sharpe 1.29 | N=38" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-positive text-positive">1.29</button></td>
+                  <td class="p-1"><button type="button" data-cell="15% × 0.786 | Sharpe 0.38 | N=12 (Low N)" class="opt-cell w-full min-h-[44px] rounded bg-surface-alt border border-negative text-negative">0.38</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="opt-inspector" class="bg-well border border-outline rounded p-gutter-sm font-mono text-mono-sm text-primary-active tabular-nums">
+            Selected: 10% × 0.618 | Sharpe 1.84 | N=42 (Plateau Peak)
+          </div>
+        </article>
+
+        <!-- Right 4 Cols: Top Parameter Sets & Sample Counts -->
+        <aside class="lg:col-span-4 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-on-surface">Top Ranked Sets</h2>
+          <div class="overflow-x-auto bg-well border border-outline rounded">
+            <table class="w-full text-left border-collapse font-mono text-mono-sm tabular-nums">
+              <thead class="bg-surface-alt border-b border-outline text-muted">
+                <tr>
+                  <th class="px-gutter-sm py-gutter-xs">Params</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">N</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">Sharpe</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">DD</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="bg-surface"><td class="px-gutter-sm py-gutter-xs text-primary-active">10% / 0.618</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">1.84</td><td class="px-gutter-sm py-gutter-xs text-right text-negative">-1.4%</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs">10% / 0.500</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">1.72</td><td class="px-gutter-sm py-gutter-xs text-right text-negative">-1.6%</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs">8% / 0.618</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">1.61</td><td class="px-gutter-sm py-gutter-xs text-right text-negative">-1.2%</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs">8% / 0.500</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">1.54</td><td class="px-gutter-sm py-gutter-xs text-right text-negative">-1.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="font-body text-body-sm text-muted">Broad 1.54–1.84 plateau around 8–10% trail and 0.500–0.618 Fib suggests low parameter fragility.</p>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      var out = document.getElementById('opt-inspector');
+      document.querySelectorAll('.opt-cell').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          if (out) out.textContent = 'Selected: ' + btn.getAttribute('data-cell');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

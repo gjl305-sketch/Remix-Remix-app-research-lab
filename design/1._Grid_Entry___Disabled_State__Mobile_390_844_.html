@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Entry &amp; Disabled State — Fib Station</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89c284f0721ff5aa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col justify-between max-w-[390px] mx-auto bg-canvas border-x border-outline">
+    <!-- Top Grid Terminal Header -->
+    <header class="px-gutter-md py-gutter-sm bg-surface-alt border-b border-outline flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Fib Station · Grid</span>
+        <span class="font-label text-label-sm px-gutter-sm py-1 rounded-full bg-well border border-outline text-muted" data-design-text-token="label-sm">Market Closed</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs" aria-label="Connectivity telemetry (independent of research readiness)">
+        <span class="font-mono text-mono-sm text-muted px-gutter-xs py-1 rounded bg-well border border-outline tabular-nums" title="WebSocket feed status does not establish historical research readiness">WS: Idle</span>
+        <span class="font-mono text-mono-sm text-muted px-gutter-xs py-1 rounded bg-well border border-outline tabular-nums" title="Telegram relay status does not establish historical research readiness">TG: Off</span>
+      </div>
+    </header>
+
+    <!-- Main Grid Workspace -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <!-- Context Banner: Market Closed vs Historical Research -->
+      <div class="bg-surface-alt border border-outline rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Sun Dec 20 · 07:51 ET</span>
+          <span class="font-body text-body-sm text-muted" data-design-text-token="body-sm">Historical research available for completed sessions</span>
+        </div>
+        <span class="font-label text-label-sm text-primary px-gutter-sm py-1 rounded bg-well border border-outline" data-design-text-token="label-sm">SYNTHETIC</span>
+      </div>
+
+      <!-- Compact Backtest Laboratory Card (Replaces crowded config card; preserves focus expansion & reordering) -->
+      <article id="lab-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Card Header with Reorder & Focus Expand Controls -->
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Reorder Backtest Laboratory card" class="min-h-[44px] min-w-[44px] -ml-gutter-sm rounded text-muted hover:text-on-surface inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-active">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">drag_indicator</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Backtest Laboratory</h1>
+              <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">PAPER · SIMULATION · Data 16:00 ET</p>
+            </div>
+          </div>
+          <button id="toggle-focus-btn" type="button" aria-expanded="true" aria-controls="lab-card-details" aria-label="Toggle focus expansion" class="min-h-[44px] min-w-[44px] rounded bg-surface-alt border border-outline text-muted hover:text-primary-active inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-active">
+            <span id="focus-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">unfold_less</span>
+          </button>
+        </header>
+
+        <!-- Inline Amber Disabled / Unknown Capability Notice -->
+        <div id="capability-alert" role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="bg-well border border-warning rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-warning shrink-0 mt-1" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-1 flex-1">
+              <p id="capability-title" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">New runs are disabled on this server. You can still review saved runs.</p>
+              <p id="capability-desc" class="font-body text-body-sm text-muted" data-design-text-token="body-sm">Capability: Read-only replay &amp; comparison · WS/TG state does not affect research.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs pt-1 border-t border-outline">
+            <button id="toggle-capability-btn" type="button" class="min-h-[36px] px-gutter-sm rounded bg-surface-alt border border-outline text-muted hover:text-on-surface font-label text-label-sm">
+              State: <span id="capability-state-label" class="text-warning">Disabled</span>
+            </button>
+            <button id="retry-status-btn" type="button" hidden class="min-h-[36px] px-gutter-sm rounded bg-surface-alt border border-warning text-warning hover:text-primary-active font-label text-label-sm">
+              Retry status
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Summary & Per-Desk Historical Coverage -->
+        <div id="lab-card-details" class="flex flex-col gap-gutter-md">
+          <!-- Latest Saved Run Summary & Explicit Fill Verification States -->
+          <div class="bg-well border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Latest Saved Run</span>
+              <span class="font-mono text-mono-sm text-positive tabular-nums" data-design-text-token="mono-sm">+$3,320.00 Net</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fri Dec 18 · 3 Desks</span>
+              <span class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">42 trades · 1 missed</span>
+            </div>
+            <div class="pt-1 border-t border-outline flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-muted">Fill verification</span>
+                <span class="font-mono text-mono-sm text-warning tabular-nums">broker fill verification incomplete</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-muted">Broker reconciliation</span>
+                <span class="font-mono text-mono-sm text-muted tabular-nums">pending</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-muted">Live packet feed</span>
+                <span class="font-mono text-mono-sm text-muted tabular-nums">No current packet observations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historical Coverage Shown Separately by Desk -->
+          <section aria-label="Historical coverage by desk" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <h2 class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Historical Coverage by Desk</h2>
+              <span class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">Fri Dec 18 ET</span>
+            </div>
+            <ul class="divide-y divide-outline bg-surface-alt border border-outline rounded-md">
+              <li class="px-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-desk-1 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Desk 1 · alpaca-1 · Core</span>
+                </div>
+                <span class="font-mono text-mono-sm text-positive tabular-nums" data-design-text-token="mono-sm">100% · Complete</span>
+              </li>
+              <li class="px-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-desk-2 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Desk 2 · alpaca-2 · Mean Rev</span>
+                </div>
+                <span class="font-mono text-mono-sm text-positive tabular-nums" data-design-text-token="mono-sm">100% · Complete</span>
+              </li>
+              <li class="px-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-desk-3 shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Desk 3 · alpaca-3 · Breakout</span>
+                </div>
+                <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">94.2% · 22m gap</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Primary & Secondary Actions (No misleading Run Wave button) -->
+        <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <a href="../lab-replay-mobile/LabReplayMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-active">
+            <span data-design-text-token="label-lg">Open Laboratory</span>
+          </a>
+          <a href="../lab-history-schedules-desktop/LabHistorySchedulesDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-gutter-md rounded bg-surface-alt border border-outline-strong text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:border-primary hover:text-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-active">
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Sibling Collapsed Grid Card (Showing Reorder Context) -->
+      <article class="bg-surface-alt border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm opacity-80">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">drag_indicator</span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Execution Watchlist</h2>
+            <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">NVDA · AAPL · SPY · QQQ</p>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Collapsed</span>
+      </article>
+    </main>
+
+    <!-- Existing Host Bottom Menu Bar -->
+    <nav aria-label="Grid terminal navigation" class="bg-surface-alt border-t border-outline px-gutter-md py-gutter-xs flex items-center justify-around">
+      <button type="button" class="min-h-[44px] px-gutter-sm flex flex-col items-center justify-center text-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Grid</span>
+      </button>
+      <button type="button" class="min-h-[44px] px-gutter-sm flex flex-col items-center justify-center text-primary-active">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Research</span>
+      </button>
+      <button type="button" class="min-h-[44px] px-gutter-sm flex flex-col items-center justify-center text-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('toggle-focus-btn');
+      var details = document.getElementById('lab-card-details');
+      var icon = document.getElementById('focus-icon');
+      if (btn && details && icon) {
+        btn.addEventListener('click', function() {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          details.hidden = expanded;
+          icon.textContent = expanded ? 'unfold_more' : 'unfold_less';
+        });
+      }
+
+      var capBtn = document.getElementById('toggle-capability-btn');
+      var capLabel = document.getElementById('capability-state-label');
+      var capTitle = document.getElementById('capability-title');
+      var capDesc = document.getElementById('capability-desc');
+      var retryBtn = document.getElementById('retry-status-btn');
+      var isUnknown = false;
+      function renderCap() {
+        if (!capLabel || !capTitle || !capDesc || !retryBtn) return;
+        if (isUnknown) {
+          capLabel.textContent = 'Unknown';
+          capTitle.textContent = 'Run availability could not be checked.';
+          capDesc.textContent = 'Capability: Unknown · Saved runs remain readable · WS/TG state does not affect research.';
+          retryBtn.hidden = false;
+        } else {
+          capLabel.textContent = 'Disabled';
+          capTitle.textContent = 'New runs are disabled on this server. You can still review saved runs.';
+          capDesc.textContent = 'Capability: Read-only replay & comparison · WS/TG state does not affect research.';
+          retryBtn.hidden = true;
+        }
+      }
+      if (capBtn) {
+        capBtn.addEventListener('click', function() {
+          isUnknown = !isUnknown;
+          renderCap();
+        });
+      }
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function() {
+          isUnknown = false;
+          renderCap();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

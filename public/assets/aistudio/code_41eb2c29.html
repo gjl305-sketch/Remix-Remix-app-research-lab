@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Knowledge, Model &amp; Research Studies — Fib Station</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A96A',
+        'on-primary': '#070B09',
+        'primary-active': '#E8C97D',
+        'on-primary-active': '#070B09',
+        'surface': '#0C120E',
+        'on-surface': '#F2EFE4',
+        'surface-alt': '#090E0B',
+        'on-surface-alt': '#F2EFE4',
+        'canvas': '#070B09',
+        'on-canvas': '#F2EFE4',
+        'well': '#050806',
+        'on-well': '#F2EFE4',
+        'muted': '#A3B2A8',
+        'outline': '#1D2822',
+        'outline-strong': '#2E3E35',
+        'positive': '#1FC77E',
+        'on-positive': '#070B09',
+        'negative': '#F0564E',
+        'on-negative': '#070B09',
+        'warning': '#E5A93B',
+        'on-warning': '#070B09',
+        'desk-1': '#7FA8FF',
+        'desk-2': '#C9A96A',
+        'desk-3': '#8CD4C4',
+        'calm-surface': '#0A171C',
+        'calm-fallback': '#081317',
+        'calm-outline': '#1D3640',
+        'light-surface': '#F6F5F0',
+        'light-on-surface': '#121814',
+        'light-surface-alt': '#ECEAE2',
+        'light-on-surface-alt': '#121814',
+        'light-canvas': '#FAF9F5',
+        'light-on-canvas': '#121814',
+        'light-well': '#E4E1D6',
+        'light-on-well': '#121814',
+        'light-primary': '#8A6B2E',
+        'light-on-primary': '#FAF9F5',
+        'light-muted': '#4F5D54',
+        'light-outline': '#D4D0C5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Marcellus"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Header -->
+    <header class="bg-surface-alt border-b border-outline px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-sm rounded bg-well border border-outline text-on-surface font-label text-label-lg inline-flex items-center gap-gutter-xs hover:border-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Grid</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-on-surface">Compare, Trade Knowledge &amp; Studies</h1>
+          <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded-full bg-well border border-outline-strong text-primary tabular-nums">SYNTHETIC FIXTURE</span>
+        </div>
+      </div>
+
+      <nav aria-label="Laboratory destinations" class="flex items-center gap-gutter-xs">
+        <a href="../lab-setup-execution-desktop/LabSetupExecutionDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Setup</a>
+        <a href="../lab-main-desktop/LabMainDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">Replay</a>
+        <button type="button" aria-selected="true" class="min-h-[44px] px-gutter-md rounded bg-well border border-primary text-primary-active font-label text-label-lg">Compare</button>
+        <a href="../lab-history-schedules-desktop/LabHistorySchedulesDesktop.html" class="min-h-[44px] px-gutter-md rounded font-label text-label-lg text-muted hover:text-on-surface inline-flex items-center">History</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Frame 9: Trade Knowledge + Replay With One Change -->
+      <section aria-label="Trade Knowledge lifecycle and trailing stop study" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <article class="lg:col-span-7 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Trade Knowledge · AAPL (Desk 1 · 14:15 ET)</h2>
+              <p class="font-body text-body-sm text-muted">Full lifecycle split between known-at-entry and post-exit outcomes.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-positive tabular-nums">+$680.00 Realized</span>
+          </div>
+
+          <!-- 5-Stage Lifecycle -->
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-gutter-xs">
+            <div class="bg-well border border-outline rounded p-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-primary block">1. Observed</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">$248.10 · Vol 1.8×</span>
+            </div>
+            <div class="bg-well border border-outline rounded p-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-primary block">2. Assessment</span>
+              <span class="font-body text-body-sm text-on-surface">Fib 0.382 hold (0.82 conf)</span>
+            </div>
+            <div class="bg-well border border-outline rounded p-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-primary block">3. Risk</span>
+              <span class="font-body text-body-sm text-on-surface">Approved · 8% Trail</span>
+            </div>
+            <div class="bg-well border border-outline rounded p-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-primary block">4. Fills</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">200 sh @ $248.15</span>
+            </div>
+            <div class="bg-well border border-outline rounded p-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-muted block">5. Outcome</span>
+              <span class="font-mono text-mono-sm text-positive tabular-nums">Exit $251.55 (+1.37%)</span>
+            </div>
+          </div>
+
+          <!-- Overlaid Exit Chart (Original 8% vs Hypothetical 5%, 10%, 15%) -->
+          <div class="bg-well border border-outline rounded-md p-gutter-sm">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="font-label text-label-sm text-muted">Original Exit (8% Trail) vs Hypothetical Trailing Stops</span>
+              <span class="font-mono text-mono-sm text-muted tabular-nums">+5m: +0.2% · +15m: +0.6% · +60m: +1.1% · Close: +0.9%</span>
+            </div>
+            <svg viewBox="0 0 700 120" class="w-full h-[120px]" role="img" aria-label="AAPL exit comparison chart">
+              <polyline fill="none" stroke="#A3B2A8" stroke-width="2" points="20,95 140,70 260,40 380,55 520,25 680,38"></polyline>
+              <circle cx="380" cy="55" r="5" fill="#7FA8FF"></circle>
+              <text x="390" y="52" fill="#7FA8FF" font-family="JetBrains Mono" font-size="11">Orig 8% (+$680)</text>
+              <circle cx="520" cy="25" r="5" fill="#E8C97D"></circle>
+              <text x="530" y="24" fill="#E8C97D" font-family="JetBrains Mono" font-size="11">Hyp 10% (+$910)</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Replay With One Change Drawer -->
+        <aside class="lg:col-span-5 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Replay With One Change</h2>
+            <span class="font-label text-label-sm px-gutter-sm py-1 rounded bg-well border border-warning text-warning">Hypothetical</span>
+          </div>
+          <div class="overflow-x-auto bg-well border border-outline rounded">
+            <table class="w-full text-left border-collapse font-mono text-mono-sm tabular-nums">
+              <thead class="bg-surface-alt border-b border-outline text-muted">
+                <tr>
+                  <th class="px-gutter-sm py-gutter-xs">Trail Stop</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">Outcome</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">MFE / MAE</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">Capture</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr><td class="px-gutter-sm py-gutter-xs">5% (Hyp)</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$410</td><td class="px-gutter-sm py-gutter-xs text-right">+1.8 / -0.4</td><td class="px-gutter-sm py-gutter-xs text-right">45%</td></tr>
+                <tr class="bg-surface"><td class="px-gutter-sm py-gutter-xs text-desk-1">8% (Orig)</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$680</td><td class="px-gutter-sm py-gutter-xs text-right">+1.8 / -0.6</td><td class="px-gutter-sm py-gutter-xs text-right">74%</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs text-primary-active">10% (Hyp)</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$910</td><td class="px-gutter-sm py-gutter-xs text-right">+2.1 / -0.6</td><td class="px-gutter-sm py-gutter-xs text-right">88%</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs">15% (Hyp)</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$590</td><td class="px-gutter-sm py-gutter-xs text-right">+2.1 / -1.2</td><td class="px-gutter-sm py-gutter-xs text-right">56%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Frame 10 & 11: Model Studies & Research Studies Selector -->
+      <section aria-label="Model studies and Research studies" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Frame 10: Model Studies + Forward Shadow -->
+        <article class="lg:col-span-5 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Model Studies (Matched N=42)</h2>
+            <span class="font-label text-label-sm text-muted">No auto-activation</span>
+          </div>
+          <div class="overflow-x-auto bg-well border border-outline rounded">
+            <table class="w-full text-left border-collapse font-mono text-mono-sm tabular-nums">
+              <thead class="bg-surface-alt border-b border-outline text-muted">
+                <tr>
+                  <th class="px-gutter-sm py-gutter-xs">Variant</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">Samples</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">RMSE</th>
+                  <th class="px-gutter-sm py-gutter-xs text-right">Net</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr><td class="px-gutter-sm py-gutter-xs">Baseline</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right">0.48</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$1,120</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs">Fibonacci Alone</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right">0.41</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$1,890</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs">TimesFM Alone</td><td class="px-gutter-sm py-gutter-xs text-right text-warning">N/A (Unavailable)</td><td class="px-gutter-sm py-gutter-xs text-right text-muted">N/A</td><td class="px-gutter-sm py-gutter-xs text-right text-muted">N/A</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs text-primary-active">Fib + TimesFM</td><td class="px-gutter-sm py-gutter-xs text-right">42</td><td class="px-gutter-sm py-gutter-xs text-right">0.34</td><td class="px-gutter-sm py-gutter-xs text-right text-positive">+$3,320</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-well border border-outline rounded p-gutter-sm text-body-sm text-muted">
+            Forward Shadow (Frozen Dec 01, 2026): Desk 1 cited LSN-041 (Supporting); Desk 3 retrieval degraded (Conflicting).
+          </div>
+        </article>
+
+        <!-- Frame 11: Research Studies Selector (Experience | Parameter Sweep | Scenario Risk) -->
+        <article class="lg:col-span-7 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface">Research Studies</h2>
+            <div class="inline-flex bg-well p-gutter-xs rounded border border-outline" role="tablist" aria-label="Research study views">
+              <button type="button" data-study="experience" class="study-tab min-h-[36px] px-gutter-sm rounded bg-surface text-primary-active font-label text-label-sm">Experience</button>
+              <button type="button" data-study="sweep" class="study-tab min-h-[36px] px-gutter-sm rounded text-muted font-label text-label-sm">Parameter Sweep</button>
+              <button type="button" data-study="risk" class="study-tab min-h-[36px] px-gutter-sm rounded text-muted font-label text-label-sm">Scenario Risk</button>
+            </div>
+          </div>
+
+          <!-- View 1: Experience -->
+          <div id="study-experience" class="bg-well border border-outline rounded p-gutter-sm flex flex-col gap-gutter-sm font-mono text-mono-sm tabular-nums">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+              <div><span class="block text-muted font-label text-label-sm">Eligible</span><span class="text-on-surface">42</span></div>
+              <div><span class="block text-muted font-label text-label-sm">Valid Pairs</span><span class="text-on-surface">38</span></div>
+              <div><span class="block text-muted font-label text-label-sm">Scored Pairs</span><span class="text-on-surface">36</span></div>
+              <div><span class="block text-muted font-label text-label-sm">Changed Decision</span><span class="text-primary">9</span></div>
+              <div><span class="block text-muted font-label text-label-sm">Better Outcome</span><span class="text-positive">6 / 9</span></div>
+            </div>
+            <div class="pt-gutter-xs border-t border-outline flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-muted">Lesson States</span>
+              <div class="flex flex-wrap gap-1 text-center">
+                <span class="py-1 px-gutter-xs rounded bg-surface border border-outline text-muted">evidence_only: 4</span>
+                <span class="py-1 px-gutter-xs rounded bg-surface border border-warning text-warning">insufficient_sample: 2</span>
+                <span class="py-1 px-gutter-xs rounded bg-surface border border-primary text-primary-active">candidate: 3</span>
+                <span class="py-1 px-gutter-xs rounded bg-surface border border-positive text-positive">validated: 2</span>
+                <span class="py-1 px-gutter-xs rounded bg-surface border border-negative text-negative">rejected: 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Parameter Sweep (Accessible Heatmap + Table) -->
+          <div id="study-sweep" hidden class="bg-well border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-muted">Heatmap: Trail Stop (%) × Fib Level · Net Expectancy (Synthetic)</span>
+            <div class="grid grid-cols-4 gap-gutter-xs font-mono text-mono-sm tabular-nums text-center">
+              <div class="p-gutter-xs bg-surface-alt rounded text-muted">5% / 0.382: +$42</div>
+              <div class="p-gutter-xs bg-surface rounded text-positive border border-positive">10% / 0.618: +$202</div>
+              <div class="p-gutter-xs bg-surface-alt rounded text-muted">15% / 0.618: +$88</div>
+              <div class="p-gutter-xs bg-surface-alt rounded text-warning">20% / 0.786: Missing</div>
+            </div>
+          </div>
+
+          <!-- View 3: Scenario Risk (Median + Percentile Bands) -->
+          <div id="study-risk" hidden class="bg-well border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs font-mono text-mono-sm tabular-nums">
+            <div class="flex justify-between"><span>P50 Median Path:</span><span class="text-positive">+2.10% (DD -1.10%)</span></div>
+            <div class="flex justify-between"><span>P10 – P90 Band:</span><span class="text-on-surface">-0.85% to +4.40%</span></div>
+            <span class="font-body text-body-sm text-muted">Assumptions: 1,000 bootstrap paths, 1.5 bps slippage, synthetic returns.</span>
+          </div>
+
+          <!-- Details: Computational Timing & Parity Diagnostics -->
+          <details class="bg-surface-alt border border-outline rounded p-gutter-sm">
+            <summary class="font-label text-label-sm text-muted cursor-pointer">Details · Computational Timing &amp; Parity Diagnostics</summary>
+            <p class="font-mono text-mono-sm text-muted pt-gutter-xs tabular-nums">
+              Replay wall-time: 41.8s · Parity hash: 0x9f4a...c12 · Seed: 42 · No external framework branding.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      var tabs = document.querySelectorAll('.study-tab');
+      var panels = {
+        experience: document.getElementById('study-experience'),
+        sweep: document.getElementById('study-sweep'),
+        risk: document.getElementById('study-risk')
+      };
+      tabs.forEach(function(t) {
+        t.addEventListener('click', function() {
+          var key = t.getAttribute('data-study');
+          Object.keys(panels).forEach(function(k) { panels[k].hidden = (k !== key); });
+          tabs.forEach(function(btn) {
+            btn.className = btn === t
+              ? 'study-tab min-h-[36px] px-gutter-sm rounded bg-surface text-primary-active font-label text-label-sm'
+              : 'study-tab min-h-[36px] px-gutter-sm rounded text-muted font-label text-label-sm';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
